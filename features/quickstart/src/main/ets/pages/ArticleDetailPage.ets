@@ -11,14 +11,17 @@ export struct ArticleDetailPage {
   @State isClicked: boolean = false;
   private speaker: Speaker = new Speaker();
 
+  private onSpeakEnd: () => void = (): void => {
+    this.isClicked = false;
+  };
+
   aboutToAppear(): void {
     this.articleDetail = this.quickStartPagePathStack.getParamByName(NavConstants.Nav_ArticleDetail)[0] as ArticleModel;
-    emitter.on("eventId", () => {
-      this.isClicked = false;
-    });
+    emitter.on("eventId", this.onSpeakEnd);
   }
 
   aboutToDisappear(): void {
+    emitter.off("eventId", this.onSpeakEnd);
     this.speaker?.shutdownEngine();
   }
 
